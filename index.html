@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asit Dash - Technical Manager | Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--dark);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem;
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-100px) translateX(50px); }
+            50% { transform: translateY(-50px) translateX(-50px); }
+            75% { transform: translateY(-150px) translateX(100px); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+        }
+
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, white, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-icon {
+            font-size: 1.8rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+            color: #e2e8f0;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transform: scale(1.05);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: rgba(30, 41, 59, 0.5);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--primary);
+            transform: scale(1.02);
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 4px solid var(--dark);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.3);
+            z-index: 1;
+        }
+
+        .timeline-date {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-company {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-description {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .expertise-item {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .expertise-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            transform: translateX(10px);
+        }
+
+        .expertise-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .international-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .country-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .country-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        }
+
+        .country-flag {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .country-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            border-radius: 30px;
+            padding: 4rem;
+            text-align: center;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 2rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            background: rgba(99, 102, 241, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: white;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(99, 102, 241, 0.2);
+            margin-top: 4rem;
+        }
+
+        .footer-text {
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: #94a3b8;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .timeline::before {
+                left: 0;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+            }
+
+            .timeline-content {
+                width: 100%;
+                margin-left: 2rem;
+            }
+
+            .timeline-dot {
+                left: 0;
+            }
+
+            .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-20px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--primary);
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes scroll {
+            0% {
+                top: 10px;
+                opacity: 1;
+            }
+            100% {
+                top: 30px;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="logo">Asit Dash</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="particles">
+            <div class="particle" style="width: 100px; height: 100px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="width: 150px; height: 150px; top: 20%; right: 15%; animation-delay: 2s;"></div>
+            <div class="particle" style="width: 80px; height: 80px; bottom: 15%; left: 20%; animation-delay: 4s;"></div>
+            <div class="particle" style="width: 120px; height: 120px; bottom: 20%; right: 10%; animation-delay: 6s;"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Asit Dash</h1>
+            <p class="hero-subtitle">Technical Manager | VOIP • IMS • DOCSIS • RDK-B Expert</p>
+            <p class="hero-description">
+                Driving innovation in telecom testing with 14+ years of expertise in gateway product testing, automation frameworks, and team leadership across international markets.
+            </p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                <a href="#experience" class="btn btn-secondary">View Experience</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <h2 class="section-title">Professional Impact</h2>
+        <p class="section-subtitle">Numbers that define excellence</p>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number">14+</span>
+                <span class="stat-label">Years of Experience</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">8</span>
+                <span class="stat-label">Team Members Led</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">5</span>
+                <span class="stat-label">Companies Worked</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">3</span>
+                <span class="stat-label">Countries Deployed</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <h2 class="section-title">Technical Arsenal</h2>
+        <p class="section-subtitle">Comprehensive expertise across telecom testing domains</p>
+        <div class="skills-container">
+            <div class="skill-card">
+                <h3><span class="skill-icon">🔧</span> Core Technologies</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">DOCSIS</span>
+                    <span class="skill-tag">VOIP/SIP</span>
+                    <span class="skill-tag">IMS</span>
+                    <span class="skill-tag">Packet Cable</span>
+                    <span class="skill-tag">Wi-Fi</span>
+                    <span class="skill-tag">RDK-B</span>
+                    <span class="skill-tag">DSL/ADSL</span>
+                    <span class="skill-tag">GPON</span>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3><span class="skill-icon">📡</span> Network Testing</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Spirent Test Center</span>
+                    <span class="skill-tag">Avalanche</span>
+                    <span class="skill-tag">Byte Blower</span>
+                    <span class="skill-tag">iPerf</span>
+                    <span class="skill-tag">Otoscope</span>
+                    <span class="skill-tag">Air-pcap</span>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3><span class="skill-icon">📞</span> Voice Testing</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Abacus</span>
+                    <span class="skill-tag">IXIA-load</span>
+                    <span class="skill-tag">SIPP</span>
+                    <span class="skill-tag">OpenVMS</span>
+                    <span class="skill-tag">Brekeke SIP</span>
+                    <span class="skill-tag">Asterisk</span>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3><span class="skill-icon">🤖</span> Automation & Tools</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Platypos</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Jira</span>
+                    <span class="skill-tag">Test Rail</span>
+                    <span class="skill-tag">ALM</span>
+                    <span class="skill-tag">BMC Remedy</span>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3><span class="skill-icon">🖥️</span> Provisioning Systems</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Incognito</span>
+                    <span class="skill-tag">Dimark</span>
+                    <span class="skill-tag">Cisco</span>
+                    <span class="skill-tag">Axiros</span>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3><span class="skill-icon">⚙️</span> Hardware & Servers</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">DSLAM</span>
+                    <span class="skill-tag">CMTS</span>
+                    <span class="skill-tag">OLT</span>
+                    <span class="skill-tag">BNG</span>
+                    <span class="skill-tag">SBC</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Key Expertise</h2>
+        <p class="section-subtitle">Specialized capabilities that drive success</p>
+        <div class="expertise-grid">
+            <div class="expertise-item">
+                <span class="expertise-icon">✓</span>
+                <div>
+                    <strong>RDK-B Gateway Testing</strong>
+                    <p style="color: #94a3b8; margin-top: 0.3rem;">DOCSIS/DSL/ADSL/GPON product feature and functionality validation</p>
+                </div>
+            </div>
+            <div class="expertise-item">
+                <span class="expertise-icon">✓</span>
+                <div>
+                    <strong>Packet Cable Expertise</strong>
+                    <p style="color: #94a3b8; margin-top: 0.3rem;">Hands-on experience with Packet Cable 1.5 and 2.0 implementations</p>
+                </div>
+            </div>
+            <div class="expertise-item">
+                <span class="expertise-icon">✓</span>
+                <div>
+                    <strong>SIP & IMS Testing</strong>
+                    <p style="color: #94a3b8; margin-top: 0.3rem;">Advanced call feature testing and protocol validation</p>
+                </div>
+            </div>
+            <div class="expertise-item">
+                <span class="expertise-icon">✓</span>
+                <div>
+                    <strong>Test Automation</strong>
+                    <p style="color: #94a3b8; margin-top: 0.3rem;">Developing test scripts using Platypos tool for CPE automation</p>
+                </div>
+            </div>
+            <div class="expertise-item">
+                <span class="expertise-icon">✓</span>
+                <div>
+                    <strong>Lab Management</strong>
+                    <p style="color: #94a3b8; margin-top: 0.3rem;">Complete setup, configuration and maintenance of testing environments</p>
+                </div>
+            </div>
+            <div class="expertise-item">
+                <span class="expertise-icon">✓</span>
+                <div>
+                    <strong>Agile Leadership</strong>
+                    <p style="color: #94a3b8; margin-top: 0.3rem;">Leading teams through sprint planning, grooming, and retrospectives</p>
+                </div>
+            </div>
+            <div class="expertise-item">
+                <span class="expertise-icon">✓</span>
+                <div>
+                    <strong>Root Cause Analysis</strong>
+                    <p style="color: #94a3b8; margin-top: 0.3rem;">Expert in defect analysis, customer issue simulation and resolution</p>
+                </div>
+            </div>
+            <div class="expertise-item">
+                <span class="expertise-icon">✓</span>
+                <div>
+                    <strong>Performance Testing</strong>
+                    <p style="color: #94a3b8; margin-top: 0.3rem;">Regression, functional, UAT and system testing methodologies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section">
+        <h2 class="section-title">Career Journey</h2>
+        <p class="section-subtitle">14+ years of progressive leadership and technical excellence</p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Sept 2024 - Present</div>
+                    <div class="timeline-title">Technical Manager</div>
+                    <div class="timeline-company">Cognizant, Bangalore</div>
+                    <p class="timeline-description">
+                        Leading an 8-member CPE automation team, developing comprehensive test scripts using Platypos tool for Charter client. Managing end-to-end gateway device testing including DSLAM, OLT, BNG, and Asterisk configuration. Responsible for build acceptance testing, smoke, regression and stability execution.
+                    </p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Sept 2021 - Sept 2024</div>
+                    <div class="timeline-title">Technical Lead</div>
+                    <div class="timeline-company">Tata Elxsi Ltd, Bangalore</div>
+                    <p class="timeline-description">
+                        Spearheaded technical testing initiatives and managed comprehensive automation frameworks. Led requirement validation, test case creation, and coordinated with multiple stakeholders for successful product delivery. Participated actively in agile ceremonies and drove continuous improvement.
+                    </p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Sept 2017 - Sept 2021</div>
+                    <div class="timeline-title">Senior Associate</div>
+                    <div class="timeline-company">Cognizant, Bangalore</div>
+                    <p class="timeline-description">
+                        Executed comprehensive testing strategies, managed defect tracking in Jira, and resolved complex customer issues. Handled failure analysis and provided quick turnaround responses. Created and maintained test sets, test cycles, and reviewed defects created by team members.
+                    </p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">2014 - 2017</div>
+                    <div class="timeline-title">Associate Technical Manager</div>
+                    <div class="timeline-company">Ubee Interactive, Taiwan</div>
+                    <p class="timeline-description">
+                        International assignment managing gateway product testing and quality assurance for a leading hardware manufacturer. Collaborated with cross-functional teams to deliver high-quality telecom products for global markets.
+                    </p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">April 2012 - June 2014</div>
+                    <div class="timeline-title">Senior Engineer</div>
+                    <div class="timeline-company">Tata Elxsi Ltd, Bangalore</div>
+                    <p class="timeline-description">
+                        Completed long-term foreign service assignment at Nortel R&D in China and short-term assignments at Time Warner Cable and Technicolor in USA. Specialized in VOIP testing, gateway validation, and advanced telecom protocols.
+                    </p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Global Experience</h2>
+        <p class="section-subtitle">International assignments shaping world-class expertise</p>
+        <div class="international-cards">
+            <div class="country-card">
+                <div class="country-flag">🇨🇳</div>
+                <h3>China</h3>
+                <p style="color: #94a3b8; line-height: 1.6;">
+                    Long-term foreign service assignment at Nortel R&D, contributing to cutting-edge telecom research and development initiatives.
+                </p>
+            </div>
+            <div class="country-card">
+                <div class="country-flag">🇺🇸</div>
+                <h3>United States</h3>
+                <p style="color: #94a3b8; line-height: 1.6;">
+                    Multiple assignments at Time Warner Cable and Technicolor, focusing on cable gateway testing and advanced DOCSIS implementations.
+                </p>
+            </div>
+            <div class="country-card">
+                <div class="country-flag">🇹🇼</div>
+                <h3>Taiwan</h3>
+                <p style="color: #94a3b8; line-height: 1.6;">
+                    Worked at Ubee Interactive as Associate Technical Manager, managing international product testing and quality initiatives.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Education</h2>
+        <p class="section-subtitle">Strong foundation in computer science</p>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="country-card" style="text-align: left;">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <span style="font-size: 3rem;">🎓</span>
+                    <div>
+                        <h3 style="margin-bottom: 0.3rem;">Bachelor of Technology (B.Tech)</h3>
+                        <p style="color: var(--primary); font-weight: 600; margin-bottom: 0.3rem;">Computer Science</p>
+                        <p style="color: #94a3b8;">Graduated 2004</p>
+                    </div>
+                </div>
+                <p style="color: #cbd5e1; line-height: 1.6;">
+                    Comprehensive education in computer science fundamentals, providing the technical foundation for a successful career in telecom testing and automation.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="contact-section">
+            <h2 class="section-title" style="margin-bottom: 1rem;">Let's Connect</h2>
+            <p style="color: #94a3b8; font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+                Open to opportunities in Telecom Testing, RDK-B, Automation Frameworks, and Gateway Technologies
+            </p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <a href="mailto:asitdash2023@gmail.com">asitdash2023@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <h3>Phone</h3>
+                    <a href="tel:+919886282925">+91-9886282925</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Location</h3>
+                    <p style="color: #cbd5e1; margin-top: 0.5rem;">Bangalore, Karnataka, India</p>
+                </div>
+            </div>
+            <div style="margin-top: 3rem;">
+                <a href="mailto:asitdash2023@gmail.com" class="btn btn-primary">Send Message</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="footer-text" style="font-size: 1.1rem; color: #cbd5e1; margin-bottom: 1.5rem;">
+            © 2025 Asit Dash. Technical Manager specializing in Telecom Testing & Automation
+        </p>
+        <div class="social-links">
+            <a href="https://github.com/asitdash2023" title="GitHub">💻</a>
+            <a href="https://linkedin.com/in/asitdash" title="LinkedIn">💼</a>
+            <a href="mailto:asitdash2023@gmail.com" title="Email">📧</a>
+            <a href="tel:+919886282925" title="Phone">📱</a>
+        </div>
+        <p class="footer-text" style="margin-top: 2rem; font-size: 0.9rem;">
+            Designed with passion • Built for excellence • Driven by innovation
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card, .skill-card, .timeline-item, .expertise-item, .country-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Add active state to navigation
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section[id]');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.style.color = '#cbd5e1';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.color = '#6366f1';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
